@@ -3,9 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore: ['.agents/skills/**', '.claude/skills/**', '**.md', 'docs/**']
   pull_request:
-    paths-ignore: ['.agents/skills/**', '.claude/skills/**', '**.md', 'docs/**']
   workflow_dispatch:
 
 permissions:
@@ -36,6 +34,7 @@ jobs:
       - run: make phpmd
       - run: make check-untranslated
       - run: make check-version
+      - run: make architecture-check
 
   unit:
     runs-on: ubuntu-latest
@@ -57,16 +56,29 @@ jobs:
           coverage: pcov
       - run: composer install --no-interaction --no-progress
       - run: make test-coverage
-      - if: matrix.php == '8.3'
+      - if: ${{ matrix.php == '8.3' && !cancelled() && hashFiles('coverage.xml') != '' }}
         uses: codecov/codecov-action@v7
         with:
           use_oidc: true
           files: coverage.xml
           flags: php
+          disable_search: true
+          fail_ci_if_error: false
+      - if: ${{ matrix.php == '8.3' && !cancelled() && hashFiles('coverage/php-junit.xml') != '' }}
+        uses: codecov/codecov-action@v7
+        with:
+          use_oidc: true
+          files: coverage/php-junit.xml
+          flags: php
+          report_type: test_results
+          disable_search: true
           fail_ci_if_error: false
 
   js:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -76,7 +88,24 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: make test-js
+      - run: make test-js-coverage
+      - if: ${{ !cancelled() && hashFiles('coverage/js/lcov.info') != '' }}
+        uses: codecov/codecov-action@v7
+        with:
+          use_oidc: true
+          files: coverage/js/lcov.info
+          flags: javascript
+          disable_search: true
+          fail_ci_if_error: false
+      - if: ${{ !cancelled() && hashFiles('coverage/js-junit.xml') != '' }}
+        uses: codecov/codecov-action@v7
+        with:
+          use_oidc: true
+          files: coverage/js-junit.xml
+          flags: javascript
+          report_type: test_results
+          disable_search: true
+          fail_ci_if_error: false
 
   package:
     runs-on: ubuntu-latest

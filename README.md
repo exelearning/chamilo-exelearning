@@ -1,5 +1,8 @@
 # eXeLearning for Chamilo
 
+[![CI](https://github.com/exelearning/chamilo-exelearning/actions/workflows/ci.yml/badge.svg)](https://github.com/exelearning/chamilo-exelearning/actions/workflows/ci.yml)
+[![Codecov](https://codecov.io/gh/exelearning/chamilo-exelearning/branch/main/graph/badge.svg)](https://codecov.io/gh/exelearning/chamilo-exelearning)
+
 Upload, view and edit [eXeLearning](https://exelearning.net) v4 packages (`.elpx`) inside Chamilo LMS courses.
 
 ![An eXeLearning package shown in a Chamilo 3 course](.github/screenshot.png)

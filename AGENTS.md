@@ -69,7 +69,8 @@ sample package. `make build-editor` builds the editor (needs Bun). Details: `DEV
 |---|---|
 | any PHP | `make lint`, `make phpmd`, `make test` |
 | `src/Service/` | `make test-coverage` (MIN_COVERAGE ratchet: raise, never lower) |
-| `resources/js/` | `make test-js`, `make lint` |
+| `resources/js/` | `make test-js-coverage` (90% minimum line coverage), `make lint` |
+| architecture records | `make architecture-check` |
 | pages, entity, subscriber, install | `make up`, `make test-integration`, `make test-e2e` |
 | strings | `make check-untranslated` |
 | packaging | `make package VERSION=X.Y.Z && make check-package VERSION=X.Y.Z` (source keeps `VERSION = '0.0.0'`; releases follow the editor version, see `DEVELOPMENT.md`) |

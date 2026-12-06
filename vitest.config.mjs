@@ -8,6 +8,9 @@ export default defineConfig({
       provider: 'v8',
       include: ['resources/js/**/*.js'],
       reporter: ['text', 'lcov'],
+      reportsDirectory: 'coverage/js',
+      // Coverage ratchet: raise the minimum as coverage grows, never lower it.
+      thresholds: { lines: 90 },
     },
   },
 });

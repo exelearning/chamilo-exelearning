@@ -24,7 +24,7 @@ PHPUNIT := vendor/bin/phpunit
 ECS := vendor/bin/ecs
 
 .PHONY: help check-docker check-bun up upd down pull build shell logs clean destroy seed \
-	install-deps lint fix phpmd test test-coverage test-integration test-js test-e2e \
+	install-deps lint fix phpmd test test-coverage test-integration test-js test-js-coverage test-e2e \
 	fetch-editor-source build-editor build-editor-if-needed build-editor-no-update clean-editor \
 	i18n check-untranslated architecture-records architecture-check check-version package check-package
 
@@ -96,7 +96,8 @@ test: ## Run PHPUnit unit tests (FILTER=pattern)
 	$(PHPUNIT) --testsuite unit $(if $(FILTER),--filter '$(FILTER)')
 
 test-coverage: ## Run unit tests with coverage and enforce MIN_COVERAGE
-	XDEBUG_MODE=coverage $(PHPUNIT) --testsuite unit --coverage-clover coverage.xml --coverage-text=coverage.txt
+	@mkdir -p coverage
+	XDEBUG_MODE=coverage $(PHPUNIT) --testsuite unit --coverage-clover coverage.xml --coverage-text=coverage.txt --log-junit coverage/php-junit.xml
 	@php scripts/check-coverage.php coverage.xml $(MIN_COVERAGE)
 
 test-integration: ## Run integration checks inside the Chamilo container (ARGS=--uninstall to include uninstall)
@@ -104,6 +105,10 @@ test-integration: ## Run integration checks inside the Chamilo container (ARGS=-
 
 test-js: ## Run Vitest
 	npx --no-install vitest run
+
+test-js-coverage: ## Run Vitest with coverage and enforce the configured minimum
+	@mkdir -p coverage
+	npx --no-install vitest run --coverage --reporter=default --reporter=junit --outputFile=coverage/js-junit.xml
 
 test-e2e: ## Run Playwright against `make up`
 	npx --no-install playwright test
@@ -196,7 +201,7 @@ check-untranslated: ## Fail if a lang file misses or has extra keys compared to 
 # --- Records -----------------------------------------------------------------
 
 architecture-records: ## Regenerate the architecture records index
-	node scripts/architecture-records.mts index
+	node scripts/architecture-records.mts list
 
 architecture-check: ## Validate the architecture records
 	node scripts/architecture-records.mts check

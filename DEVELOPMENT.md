@@ -4,7 +4,7 @@
 
 - Docker (Docker Desktop: give it at least 4 GB of RAM)
 - PHP 8.3+ and Composer, for the unit tests and linters
-- Node 20+ and npm, for Vitest, ESLint and Playwright
+- Node 22.18+ and npm, for Vitest, ESLint, Playwright and architecture checks
 - [Bun](https://bun.sh), only to build the embedded editor
 
 ## Local environment
@@ -59,12 +59,23 @@ make lint                # ECS with Chamilo's own ruleset (read-only) + ESLint; 
 make phpmd               # PHPMD 3; on a PHP 8.5 host it can exit 0 without reporting: trust CI (PHP 8.3)
 make test                # PHPUnit unit suite (no Chamilo needed); FILTER=Name to narrow
 make test-coverage       # with the MIN_COVERAGE ratchet (never lower it)
-make test-js             # Vitest: editor bridge
+make test-js             # Vitest: editor, editor bridge and viewer
+make test-js-coverage    # Vitest with a 90% line coverage gate
+make architecture-check  # shared eXeLearning architecture record validator
 make test-integration    # inside the container: install, course/session/user deletion; ARGS=--uninstall
 make test-e2e            # Playwright against make up
 make check-untranslated  # lang/*.php against lang/en_US.php
 make package VERSION=4.0.6 && make check-package VERSION=4.0.6
 ```
+
+The PHP unit coverage gate is 91% for `src/Service/`; Chamilo-dependent entry points,
+entities and subscribers are exercised separately by integration/E2E tests and are not
+included in that percentage. JavaScript line coverage covers all `resources/js/` files.
+Both unit jobs publish coverage and JUnit results to Codecov. The Codecov patch target
+is 90% for covered source. Upload failures do not replace the local coverage gates.
+
+To enforce merge protection, require the CI jobs and Codecov coverage statuses in the
+GitHub ruleset for `main`. Repository settings are not managed by the workflow.
 
 ## Releases
 

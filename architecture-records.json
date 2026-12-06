@@ -1,0 +1,10 @@
+{
+  "prefix": "ADR",
+  "records_dir": "docs/architecture/adr",
+  "changes_dir": "docs/architecture/changes",
+  "issues_url": "https://github.com/exelearning/chamilo-exelearning/issues",
+  "repository_label": "the eXeLearning Chamilo plugin",
+  "legacy_allowlist": [
+    "scripts/architecture-records.mts"
+  ]
+}

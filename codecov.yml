@@ -1,0 +1,43 @@
+# Keep coverage visible and enforce a 90% target on changed covered lines.
+coverage:
+  status:
+    project:
+      default:
+        target: auto
+        threshold: 0%
+    patch:
+      default:
+        target: 90%
+
+flags:
+  php:
+    carryforward: true
+  javascript:
+    carryforward: true
+
+component_management:
+  individual_components:
+    - component_id: php
+      name: PHP (services)
+      flag_regexes:
+        - php
+      statuses:
+        - type: project
+          target: auto
+          threshold: 0%
+        - type: patch
+          target: 90%
+    - component_id: javascript
+      name: JavaScript
+      flag_regexes:
+        - javascript
+      statuses:
+        - type: project
+          target: auto
+          threshold: 0%
+        - type: patch
+          target: 90%
+
+comment:
+  layout: "condensed_header, diff, flags, components, files"
+  require_changes: false

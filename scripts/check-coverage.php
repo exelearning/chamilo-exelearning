@@ -18,7 +18,12 @@ if (false === $xml) {
 $metrics = $xml->project->metrics;
 $total = (int) $metrics['statements'];
 $covered = (int) $metrics['coveredstatements'];
-$percent = 0 === $total ? 100.0 : 100 * $covered / $total;
+if ($total <= 0 || $covered < 0 || $covered > $total) {
+    fwrite(\STDERR, "Invalid or empty coverage metrics in $file.\n");
+
+    exit(1);
+}
+$percent = 100 * $covered / $total;
 printf("Line coverage: %.2f%% (%d/%d), minimum %s%%\n", $percent, $covered, $total, $minimum);
 
 exit($percent + 1e-9 < (float) $minimum ? 1 : 0);

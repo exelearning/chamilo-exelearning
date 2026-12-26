@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 - Packages that nest more than 20 folders, or whose `content.xml` is not plain UTF-8, declares anything inside its DOCTYPE
   or is too large to parse, are now rejected.
+- Packages with a `web.config`, or with a PHP file under a name such as `shell.php.txt` or `shell.php.`, are now rejected.
 
 ### Fixed
 - Packages that eXeLearning took more than two seconds to export are no longer refused as damaged.

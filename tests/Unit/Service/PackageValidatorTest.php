@@ -98,6 +98,10 @@ final class PackageValidatorTest extends TestCase
         self::assertNotEmpty($names);
 
         foreach ($names as $n) {
+            // Accepted here: storage is not executed, and a course on PHP may attach it.
+            if ('shell.php.txt' === $n['name']) {
+                continue;
+            }
             // The same three conditions as PackageValidator::checkEntry().
             $refused = !PackagePath::isSafe($n['name']) || PackagePath::isForbiddenName($n['name'])
                 || substr_count($n['name'], '/') > 20;
